@@ -6,13 +6,7 @@ st.set_page_config(page_title="InsightIQ", layout="wide")
 st.title("InsightIQ | Retail Sales Dashboard")
 st.caption("Sales Analytics Project by Manjot Kaur")
 
-file = st.file_uploader("Upload Cleaned Sales Dataset", type="csv")
-
-if file is None:
-    st.info("Upload Cleaned_Sales.csv to explore the dashboard.")
-    st.stop()
-
-df = pd.read_csv(file)
+df = pd.read_csv("data/sales.csv.gz", low_memory=False)
 
 region = st.sidebar.multiselect(
     "Select Region", df["Region"].dropna().unique()
@@ -31,8 +25,8 @@ if category:
 a, b, c, d = st.columns(4)
 
 a.metric("Total Revenue", f"£{df['Revenue'].sum():,.2f}")
-b.metric("Total Orders", df["InvoiceNo"].nunique())
-c.metric("Total Customers", df["CustomerID"].nunique())
+b.metric("Total Orders", f"{df['InvoiceNo'].nunique():,}")
+c.metric("Total Customers", f"{df['CustomerID'].nunique():,}")
 d.metric("Units Sold", f"{df['Quantity'].sum():,}")
 
 st.subheader("Monthly Revenue Trend")
